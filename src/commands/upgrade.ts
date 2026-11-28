@@ -40,12 +40,15 @@ export async function upgrade(options: { yes?: boolean }) {
     return
   }
 
+  const cloudflareConfig = file(`cloudflare.config.ts`)
   const wranglerFile = file(`wrangler.json`)
-  if (await wranglerFile.exists()) {
+  if (await cloudflareConfig.exists()) {
+    console.log(`${logSymbols.success} cloudflare.config.ts file found`)
+  } else if (await wranglerFile.exists()) {
     console.log(`${logSymbols.success} wrangler.json file found`)
   } else {
     console.log(
-      `${logSymbols.error} wrangler.json file not found: please run command within PageZERO project directory`,
+      `${logSymbols.error} cloudflare.config.ts or wrangler.json not found: please run command within PageZERO project directory`,
     )
     return
   }

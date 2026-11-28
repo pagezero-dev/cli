@@ -1,8 +1,12 @@
 import { input } from "@inquirer/prompts"
-import { $ } from "bun"
+import { $, file } from "bun"
 import chalk from "chalk"
 
 import { spinner } from "../utils"
+
+interface PackageJson {
+  scripts?: Record<string, string>
+}
 
 export async function init() {
   // Welcome
@@ -23,10 +27,17 @@ export async function init() {
   // Run setup script
   await spinner(`running: bun run setup`, () => $`bun run setup`.quiet().cwd(projectName))
 
-  // Configure wrangler.json
-  await spinner(`configuring wrangler.json`, async () => {
-    await $`bun run setup:wrangler`.quiet().cwd(projectName)
-  })
+  // Reset Cloudflare identity (cf CLI starter) or wrangler.json (legacy)
+  const pkg = (await file(`${projectName}/package.json`).json()) as PackageJson
+  if (pkg.scripts?.["setup:cloudflare"]) {
+    await spinner(`configuring Cloudflare identity`, async () => {
+      await $`bun run setup:cloudflare`.quiet().cwd(projectName)
+    })
+  } else {
+    await spinner(`configuring wrangler.json`, async () => {
+      await $`bun run setup:wrangler`.quiet().cwd(projectName)
+    })
+  }
 
   // Initialize git repository
   await spinner("initializing fresh git repository", async () => {

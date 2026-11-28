@@ -29,7 +29,7 @@ Bun CLI that bootstraps and upgrades PageZERO projects. Users run `bunx pagezero
 - Entrypoint is `bin/pagezero.ts`, not root `index.ts`.
 - Bun only (`engines.bun >= 1.3.1`). Do not add npm/yarn install or run paths.
 - `init` clones `https://github.com/pagezero-dev/pagezero.git`. Do not switch the source repo unless asked.
-- `upgrade` requires `rsync` and a `wrangler.json` in the current directory (must be run inside a PageZERO project). It overwrites stack files; keep the warning prompt.
+- `upgrade` requires `rsync` and a `cloudflare.config.ts` or `wrangler.json` in the current directory (must be run inside a PageZERO project). It overwrites stack files; keep the warning prompt.
 - Interactive prompts via `@inquirer/prompts`. Long-running work uses `spinner()` from `src/utils.ts`.
 - Do not publish from a local machine. Publishing is `.github/workflows/publish.yml` on a GitHub release (prerelease → `npm publish --tag next`).
 
@@ -47,9 +47,9 @@ program.command("init").description("initialize a new project").action(init)
 program.command("upgrade").description("upgrade pagezero stack").action(upgrade)
 ```
 
-`init` flow: prompt for project name → shallow clone → `bun install` → `bun run setup` → `bun run setup:wrangler` → replace `.git` with a fresh `main` commit.
+`init` flow: prompt for project name → shallow clone → `bun install` → `bun run setup` → `bun run setup:cloudflare` (falls back to `bun run setup:wrangler`) → replace `.git` with a fresh `main` commit.
 
-`upgrade` flow: confirm → require `rsync` and `wrangler.json` → clone latest starter into `pagezero-latest` → `rsync -a --delete` (excludes `.git`, `node_modules`, `pagezero-latest`) → remove the clone.
+`upgrade` flow: confirm → require `rsync` and `cloudflare.config.ts` or `wrangler.json` → clone latest starter into `pagezero-latest` → `rsync -a --delete` (excludes `.git`, `node_modules`, `pagezero-latest`) → remove the clone.
 
 ## Scripts
 
