@@ -23,11 +23,6 @@ export async function init() {
   // Run setup script
   await spinner(`running: bun run setup`, () => $`bun run setup`.quiet().cwd(projectName))
 
-  // Reset Cloudflare identity
-  await spinner(`configuring Cloudflare identity`, async () => {
-    await $`bun run setup:cloudflare`.quiet().cwd(projectName)
-  })
-
   // Initialize git repository
   await spinner("initializing fresh git repository", async () => {
     await $`rm -rf .git`.quiet().cwd(projectName)
