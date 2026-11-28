@@ -47,7 +47,7 @@ program.command("init").description("initialize a new project").action(init)
 program.command("upgrade").description("upgrade pagezero stack").action(upgrade)
 ```
 
-`init` flow: prompt for project name → shallow clone → `bun install` → `bun run setup` → `bun run setup:cloudflare` (falls back to `bun run setup:wrangler`) → replace `.git` with a fresh `main` commit.
+`init` flow: prompt for project name → shallow clone → `bun install` → `bun run setup` → `bun run setup:cloudflare` → replace `.git` with a fresh `main` commit.
 
 `upgrade` flow: confirm → require `rsync` and `cloudflare.config.ts` or `wrangler.json` → clone latest starter into `pagezero-latest` → `rsync -a --delete` (excludes `.git`, `node_modules`, `pagezero-latest`) → remove the clone.
 
