@@ -23,11 +23,6 @@ export async function init() {
   // Run setup script
   await spinner(`running: bun run setup`, () => $`bun run setup`.quiet().cwd(projectName))
 
-  // Configure wrangler.json
-  await spinner(`configuring wrangler.json`, async () => {
-    await $`bun run setup:wrangler`.quiet().cwd(projectName)
-  })
-
   // Initialize git repository
   await spinner("initializing fresh git repository", async () => {
     await $`rm -rf .git`.quiet().cwd(projectName)
