@@ -54,14 +54,14 @@ export async function upgrade(options: { yes?: boolean }) {
   }
 
   await spinner(`downloading latest PageZERO stack`, () =>
-    $`git clone --depth 1 https://github.com/pagezero-dev/pagezero.git pagezero-latest`.quiet(),
+    $`git clone --depth 1 https://github.com/pagezero-dev/stack.git stack-latest`.quiet(),
   )
 
   await spinner(`syncing PageZERO stack with project directory`, () =>
-    $`rsync -a --delete --exclude=".git" --exclude="node_modules" --exclude="pagezero-latest" ./pagezero-latest/ ./`.quiet(),
+    $`rsync -a --delete --exclude=".git" --exclude="node_modules" --exclude="stack-latest" ./stack-latest/ ./`.quiet(),
   )
 
-  await spinner(`cleaning up`, () => $`rm -rf pagezero-latest`.quiet())
+  await spinner(`cleaning up`, () => $`rm -rf stack-latest`.quiet())
 
   console.log(chalk.green("PageZERO stack upgraded successfully"))
   console.log(chalk.green.bold("Please review the changes through a git diff"))
