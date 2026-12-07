@@ -14,7 +14,7 @@ export async function init() {
     message: "What is the name of your project?",
   })
   await spinner("downloading pagezero", async () => {
-    await $`git clone --depth 1 https://github.com/pagezero-dev/pagezero.git ${projectName}`.quiet()
+    await $`git clone --depth 1 https://github.com/pagezero-dev/stack.git ${projectName}`.quiet()
   })
 
   // Install dependencies
